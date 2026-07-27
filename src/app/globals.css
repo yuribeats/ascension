@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "BrushScript";
+  src: url("/fonts/Brush_Script.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --color-neptune-void: #000000;
+  --color-neptune-deep: #000bff;
+  --color-neptune-blue: #000bff;
+  --color-neptune-mid: #000bff;
+  --color-neptune-teal: #ff4b00;
+  --color-neptune-green: #ff4b00;
+  --color-neptune-glow: #000bff;
+  --color-neptune-white: #ffffff;
+  --color-neptune-muted: #8899aa;
+
+  --font-display: "BrushScript", cursive;
+  --font-body: Arial, system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --tas-bg: #000;
+  --tas-fg: #fff;
+  --tas-muted: #8899aa;
+  --tas-border: rgba(0, 11, 255, 0.3);
+  --tas-accent: #ff4b00;
+}
+
+:root.light {
+  --tas-bg: #fff;
+  --tas-fg: #000;
+  --tas-muted: #555;
+  --tas-border: rgba(0, 0, 0, 0.2);
+  --tas-accent: #ff4b00;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--tas-bg);
+  color: var(--tas-fg);
+  font-family: Arial, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+::selection {
+  background: var(--tas-accent);
+  color: var(--tas-bg);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--tas-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: #000bff;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--tas-accent);
+}
+
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes scroll-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes banner-shift-left {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(calc(-1 * var(--banner-shift)), 0, 0);
+  }
+}
+
+@keyframes banner-shift-right {
+  from {
+    transform: translate3d(calc(-1 * var(--banner-shift)), 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.logo-white {
+  filter: brightness(0) invert(1);
+}
+
+:root.light .logo-white {
+  filter: brightness(0);
+}
